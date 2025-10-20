@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anirudh Gandhi | Portfolio</title>
+
+    <!-- Icons & AOS -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      /* Basic Setup & Fonts */
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-decoration: none;
+        outline: none;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --bg-color: #1f242d;
+        --second-bg-color: #323946;
+        --text-color: #fff;
+        --main-color: #0ef;
+      }
+
+      html {
+        font-size: 62.5%;
+        overflow-x: hidden;
+      }
+
+      body {
+        background: var(--bg-color);
+        color: var(--text-color);
+        cursor: auto;
+      }
+
+      section {
+        min-height: 100vh;
+        padding: 10rem 9% 2rem;
+      }
+
+      span {
+        color: var(--main-color);
+      }
+
+      .btn-box a {
+        display: inline-block;
+        padding: 1.2rem 2.8rem;
+        background: var(--main-color);
+        border-radius: 4rem;
+        box-shadow: 0 0 1rem var(--main-color);
+        font-size: 1.6rem;
+        color: var(--second-bg-color);
+        letter-spacing: 0.1rem;
+        font-weight: 600;
+        transition: 0.5s ease;
+      }
+
+      .btn-box a:hover {
+        box-shadow: none;
+      }
+
+      .sub-title {
+        text-align: center;
+        font-size: 4.5rem;
+        margin-bottom: 3rem;
+      }
+
+      /* Header */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 2rem 9%;
+        background: var(--bg-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+      }
+
+      .logo img {
+        height: 150px;
+        width: auto;
+      }
+
+      .navbar a {
+        font-size: 1.7rem;
+        color: var(--text-color);
+        margin-left: 4rem;
+        transition: 0.3s;
+      }
+
+      .navbar a:hover,
+      .navbar a.active {
+        color: var(--main-color);
+      }
+
+      /* Home Section */
+      .home {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4rem;
+      }
+
+      .home-left-content {
+        max-width: 600px;
+      }
+
+      .home-left-content h3 {
+        font-size: 3.2rem;
+        font-weight: 700;
+      }
+
+      .home-left-content h1 {
+        font-size: 5.6rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .home-left-content p {
+        font-size: 1.6rem;
+        margin: 2rem 0 3rem;
+      }
+
+      .home-sci {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .home-sci a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: 2px solid var(--main-color);
+        border-radius: 50%;
+        font-size: 20px;
+        color: var(--main-color);
+        margin: 30px 8px 30px 0;
+        transition: 0.5s ease;
+      }
+
+      .home-sci a:hover {
+        background: var(--main-color);
+        color: var(--second-bg-color);
+        box-shadow: 0 0 20px var(--main-color);
+      }
+
+      /* Home image */
+      .home-right-img {
+        max-width: 450px;
+        margin-left: 2rem;
+      }
+
+      .home-right-img img {
+        width: 110%;
+        height: auto;
+        border-radius: 0;
+        box-shadow: 0 0 2rem var(--main-color);
+        border: 3px solid var(--main-color);
+        display: block;
+      }
+
+      /* About Section */
+      #about {
+        background: var(--second-bg-color);
+      }
+
+      .about-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4rem;
+        flex-wrap: wrap;
+      }
+
+      .quote-card {
+        background: #4a5365;
+        padding: 2rem;
+        border-radius: 1.5rem;
+        flex: 1 1 30rem;
+        max-width: 400px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        font-size: 1.8rem;
+        line-height: 1.6;
+        text-align: center;
+        border-left: 5px solid var(--main-color);
+      }
+
+      .about-box {
+        flex: 1 1 50rem;
+      }
+
+      .about-box .section-title {
+        font-size: 4.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .about-box h3 {
+        font-size: 2.6rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-points {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .about-points li {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+
+      /* Services Section */
+      .services-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-gap: 40px;
+        margin-top: 50px;
+      }
+
+      .services-list div {
+        background-color: var(--second-bg-color);
+        padding: 40px;
+        font-size: 13px;
+        font-weight: 300;
+        border-radius: 20px;
+        transition: background 0.5s, transform 0.5s;
+        box-shadow: 1px 1px 20px rgba(1, 34, 144, 0.97),
+          1px 1px 40px rgba(0, 83, 184, 0.97);
+      }
+
+      .services-list div i {
+        font-size: 50px;
+        margin-bottom: 30px;
+      }
+
+      .services-list div h2 {
+        font-size: 30px;
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .services-list div p {
+        font-size: 1.6rem;
+      }
+
+      .services-list div:hover {
+        transform: translateY(-10px);
+      }
+
+      /* Skills Section */
+      .container1 {
+        width: 100%;
+        padding: 35px 10%;
+        background-color: var(--second-bg-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .heading1 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 3.5rem;
+      }
+
+      /* Technical Skills - Linear Bars */
+      .technical-bars {
+        width: 100%;
+        max-width: 80rem;
+      }
+
+      .bar {
+        margin: 20px 0;
+      }
+
+      .bar .info {
+        margin-bottom: 5px;
+      }
+
+      .bar .info span {
+        font-size: 1.7rem;
+        font-weight: 500;
+        color: var(--text-color);
+        animation: showText 0.5s 0.5s linear forwards;
+        opacity: 0;
+      }
+
+      .bar .progress-line {
+        position: relative;
+        border-radius: 10px;
+        width: 100%;
+        height: 8px;
+        background-color: #000;
+        overflow: hidden;
+        transform-origin: left;
+      }
+
+      .bar .progress-line span {
+        height: 100%;
+        background-color: var(--main-color);
+        position: absolute;
+        border-radius: 10px;
+        left: 0;
+        top: 0;
+        transform-origin: left;
+      }
+
+      .progress-line.html span {
+        width: 90%;
+      }
+
+      .progress-line.css span {
+        width: 75%;
+      }
+
+      .progress-line.javascript span {
+        width: 70%;
+      }
+
+      .progress-line.python span {
+        width: 85%;
+      }
+
+      @keyframes showText {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Professional Skills - Radial Bars */
+      .radial-bars {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        align-items: flex-start;
+        gap: 2rem;
+      }
+
+      .radial-bars .radial-bar {
+        width: 220px;
+        height: 220px;
+        margin-bottom: 10px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .radial-bars .radial-bar svg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-90deg);
+        width: 160px;
+        height: 160px;
+      }
+
+      .radial-bars .radial-bar .progress-bar {
+        stroke-width: 10;
+        stroke: rgba(0, 0, 0, 0.2);
+        fill: transparent;
+        stroke-dasharray: 502;
+        stroke-dashoffset: 502;
+        stroke-linecap: round;
+      }
+
+      .path {
+        stroke-width: 10;
+        stroke: var(--main-color);
+        fill: transparent;
+        stroke-dasharray: 502;
+        stroke-linecap: round;
+      }
+
+      /* stroke-dashoffset values chosen to reflect percentages */
+      .path-1 {
+        /* 80% */
+        stroke-dashoffset: calc(502 - (502 * 0.8));
+      }
+      .path-2 {
+        /* 50% */
+        stroke-dashoffset: calc(502 - (502 * 0.5));
+      }
+      .path-3 {
+        /* 60% */
+        stroke-dashoffset: calc(502 - (502 * 0.6));
+      }
+      .path-4 {
+        /* 70% */
+        stroke-dashoffset: calc(502 - (502 * 0.7));
+      }
+
+      .radial-bar .percentage {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.7rem;
+        font-weight: 500;
+      }
+
+      .radial-bar .text {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        bottom: -1.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1.7rem;
+        font-weight: 500;
+      }
+
+      /* Project Section */
+      #projects {
+        background-color: var(--second-bg-color);
+      }
+
+      .portfolio-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        align-items: center;
+        gap: 2.5rem;
+        margin-top: 5rem;
+      }
+
+      .row {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .row img {
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+        transition: transform 0.5s;
+      }
+
+      .layer {
+        width: 100%;
+        height: 0;
+        background: linear-gradient(rgba(0, 0, 0, 0.1), var(--main-color));
+        position: absolute;
+        border-radius: 8px;
+        left: 0;
+        bottom: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 40px;
+        transition: height 0.5s;
+      }
+
+      .layer h5 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #000;
+      }
+
+      .layer p {
+        color: #000;
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .row:hover img {
+        transform: scale(1.1);
+      }
+
+      .row:hover .layer {
+        height: 100%;
+      }
+
+  /* =========================
+   Contact Section
+   ========================= */
+#contact {
+  background: var(--bg-color);
+  padding: 6rem 5%;
+}
+
+/* Contact Content Layout */
+.contact-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.contact-content h2 {
+  font-size: 4.5rem;
+  margin-bottom: 3rem;
+  color: var(--text-color);
+}
+
+/* -------------------------
+   Stylish Contact Form
+   ------------------------- */
+.contact-content form {
+  background: var(--second-bg-color);
+  padding: 3rem 4rem;
+  border-radius: 1.5rem;
+  border: 2px solid var(--main-color);
+  box-shadow: 0 0 25px rgba(0, 238, 255, 0.2),
+              inset 0 0 10px rgba(0, 238, 255, 0.1);
+  transition: all 0.4s ease;
+  max-width: 800px;
+  width: 100%;
+}
+
+.contact-content form:hover {
+  box-shadow: 0 0 35px rgba(0, 238, 255, 0.5),
+              inset 0 0 15px rgba(0, 238, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+/* Input Fields */
+.contact-content form .input-box {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2%;
+}
+
+.contact-content form input,
+.contact-content form textarea {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 1.6rem;
+  color: var(--text-color);
+  background: var(--second-bg-color);
+  border-radius: 0.8rem;
+  margin-bottom: 2rem;
+  border: 2px solid var(--second-bg-color);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-content form input:focus,
+.contact-content form textarea:focus {
+  border: 2px solid var(--main-color);
+  box-shadow: 0 0 10px var(--main-color);
+  outline: none;
+}
+
+/* Half-width inputs for Name and Email */
+.contact-content form .input-box input {
+  width: 49%;
+}
+
+/* Make inputs stack on mobile */
+@media (max-width: 768px) {
+  .contact-content form .input-box input {
+    width: 100%;
+  }
+}
+
+/* Textarea Settings */
+.contact-content form textarea {
+  resize: vertical; /* allow vertical resize */
+}
+
+/* Button Box */
+.contact-content form .btn-box {
+  text-align: center;
+}
+
+form .btn-box .btn {
+  background: var(--main-color);
+  color: var(--second-bg-color);
+  border: none;
+  padding: 1.2rem 3rem;
+  border-radius: 3rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--main-color);
+  transition: all 0.4s ease;
+}
+
+form .btn-box .btn:hover {
+  box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color);
+  transform: scale(1.05);
+}
+
+/* -------------------------
+   Footer
+   ------------------------- */
+.footer {
+  padding: 2rem 5%;
+  background: var(--second-bg-color);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 1.4rem;
+  color: var(--text-color);
+}
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .home-left-content h1 {
+          font-size: 4.4rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .home {
+          flex-direction: column-reverse;
+          align-items: center;
+        }
+        .home-left-content {
+          text-align: center;
+        }
+        .home-right-img {
+          width: 70%;
+          max-width: 300px;
+          margin-bottom: 3rem;
+          margin-left: 0;
+        }
+        .home-sci {
+          justify-content: center;
+        }
+        form .input-box input {
+          width: 100%;
+        }
+        .technical-bars {
+          padding: 0 2rem;
+        }
+        .radial-bars {
+          gap: 1.5rem;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <a href="#" class="logo">
+        <img src="anirudh.logo.png" alt="Anirudh Logo" />
+      </a>
+
+      <nav class="navbar">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="home" id="home">
+      <div class="home-left-content">
+        <div class="home-text-section">
+          <h3>Hello, It's Me</h3>
+          <h1>Anirudh Gandhi</h1>
+          <h3>And I am a <span class="text"></span></h3>
+          <p>
+            I'm a passionate Computer Science student and web developer,
+            dedicated to building smart, impactful digital solutions. I turn
+            ideas into reality with code, creativity, and clean design.
+          </p>
+          <div class="btn-box">
+            <a href="#about">More About Me</a>
+          </div>
+        </div>
+
+        <div class="home-sci">
+          <a href="#" class="facebook" aria-label="Facebook">
+            <i class="bx bxl-facebook"></i>
+          </a>
+
+          <a
+            href="https://www.instagram.com/annirudh.0"
+            target="_blank"
+            class="instagram"
+            rel="noopener"
+            aria-label="Instagram"
+          >
+            <i class="bx bxl-instagram"></i>
+          </a>
+
+          <a
+            href="https://wa.me/917073690238"
+            class="whatsapp"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+          >
+            <i class="bx bxl-whatsapp"></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/anirudh-gandhi-95086232a"
+            class="linkedin"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+          >
+            <i class="bx bxl-linkedin"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="home-right-img" data-aos="fade-left" data-aos-delay="200">
+        <img
+          src="bg.png"
+          alt="Anirudh Gandhi Profile Photo"
+        />
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-wrapper" data-aos="fade-up">
+        <div class="quote-card" data-aos="zoom-in" data-aos-delay="200">
+          <p style="color: white">
+            💬
+            <em
+              >"Code is not just syntax, it’s the magic to turn imagination into
+              reality."</em
+            >
+          </p>
+        </div>
+
+        <div class="about-box" data-aos="fade-left" data-aos-delay="400">
+          <h2 class="sub-title" style="text-align: left; margin-bottom: 1rem">
+            About <span>Me</span>
+          </h2>
+          <h3>Quick Intro 👋</h3>
+          <ul class="about-points">
+            <li>🎓 B.Tech CSE 2nd Year student</li>
+            <li>💻 Frontend developer (HTML, CSS, JS)</li>
+            <li>🐍 Python enthusiast & automation lover</li>
+            <li>🎯 Passionate about building clean UIs & useful tools</li>
+            <li>📚 Always learning — currently exploring React & APIs</li>
+            <li>🚀 Dream: Build smart tech & make my parents proud</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <h1 class="sub-title">My <span>Services</span></h1>
+
+        <div class="services-list">
+          <div data-aos="fade-up">
+            <i class="bx bx-code" style="color: #18e3e3"></i>
+            <h2>Frontend Developer</h2>
+            <p>
+              I craft responsive, interactive, and elegant user interfaces using
+              HTML, CSS, JavaScript, and modern libraries. I focus on clean
+              design and performance-driven web experiences.
+            </p>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="200">
+            <i class="bx bxl-python" style="color: lightgreen"></i>
+            <h2>Python Developer</h2>
+            <p>
+              I build automation scripts, backend services, and data-driven
+              tools using Python to solve real-world problems and optimize
+              workflows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h1 class="sub-title">My <span>Skills</span></h1>
+
+      <div class="container1" data-aos="fade-in">
+        <h1 class="heading1">Technical Skills</h1>
+
+        <div class="technical-bars">
+          <div class="bar">
+            <i class="bx bxl-html5" style="color: #e34c26"></i>
+            <div class="info"><span>HTML</span></div>
+            <div class="progress-line html"><span></span></div>
+          </div>
+
+          <div class="bar">
+            <i class="bx bxl-css3" style="color: #264de4"></i>
+            <div class="info"><span>CSS</span></div>
+            <div class="progress-line css"><span></span></div>
+          </div>
+
+          <div class="bar">
+            <i class="bx bxl-javascript" style="color: #f0db4f"></i>
+            <div class="info"><span>JavaScript</span></div>
+            <div class="progress-line javascript"><span></span></div>
+          </div>
+
+          <div class="bar">
+            <i class="bx bxl-python" style="color: #4b8bbe"></i>
+            <div class="info"><span>Python</span></div>
+            <div class="progress-line python"><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="container1"
+        style="justify-content: space-around"
+        data-aos="fade-in"
+      >
+        <h1 class="heading1">Professional Skills</h1>
+
+        <div class="radial-bars">
+          <div class="radial-bar">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="progress-bar" cx="100" cy="100" r="80"></circle>
+              <circle class="path path-1" cx="100" cy="100" r="80"></circle>
+            </svg>
+            <div class="percentage">80%</div>
+            <div class="text">Creativity</div>
+          </div>
+
+          <div class="radial-bar">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="progress-bar" cx="100" cy="100" r="80"></circle>
+              <circle class="path path-2" cx="100" cy="100" r="80"></circle>
+            </svg>
+            <div class="percentage">50%</div>
+            <div class="text">Communication</div>
+          </div>
+
+          <div class="radial-bar">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="progress-bar" cx="100" cy="100" r="80"></circle>
+              <circle class="path path-3" cx="100" cy="100" r="80"></circle>
+            </svg>
+            <div class="percentage">60%</div>
+            <div class="text">Problem-Solving</div>
+          </div>
+
+          <div class="radial-bar">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="progress-bar" cx="100" cy="100" r="80"></circle>
+              <circle class="path path-4" cx="100" cy="100" r="80"></circle>
+            </svg>
+            <div class="percentage">70%</div>
+            <div class="text">Team-work</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="project-container">
+        <h2 class="sub-title">Latest <span>Projects</span></h2>
+
+        <div class="portfolio-content">
+          <div class="row" data-aos="zoom-in" data-aos-delay="400">
+            <img src="img1.png" alt="Weapon Detection Project" />
+            <div class="layer">
+              <h5>Weapon Detection</h5>
+              <p>
+                Computer vision project for detecting weapons in images/video.
+              </p>
+            </div>
+          </div>
+
+          <div class="row" data-aos="zoom-in" data-aos-delay="200">
+            <img src="img2.png" alt="To-Do List App" />
+            <div class="layer">
+              <h5>To-Do List</h5>
+              <p>A simple productivity app to manage tasks and deadlines.</p>
+            </div>
+          </div>
+
+          <div class="row" data-aos="zoom-in" data-aos-delay="400">
+            <img
+              src="img3.jpeg"
+              alt="Portfolio Website Project"
+            />
+            <div class="layer">
+              <h5>Portfolio Website</h5>
+              <p>My personal portfolio and projects showcase.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="contact-content">
+    <h2>Contact <span>Me!</span></h2>
+
+    <form id="contact-form">
+      <div class="input-box">
+        <input type="text" placeholder="Full Name" name="name" required />
+        <input type="email" placeholder="Email Address" name="email" required />
+      </div>
+
+      <textarea
+        name="message"
+        cols="30"
+        rows="10"
+        placeholder="Your Message"
+        required
+      ></textarea>
+
+      <div class="btn-box">
+        <button type="submit" class="btn">Send Message</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- EMAILJS SCRIPT -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS with your public key
+  (function(){
+    emailjs.init("B3yoF6SaxK4jszEYn"); // Replace with your EmailJS Public Key
+  })();
+
+  // Form submit event
+  document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+// The corrected code
+emailjs.send("service_9zel4b7", "template_9fwmjsn", {
+    // 1. Use 'name' to match {{name}}
+    name: this.name.value, 
+    
+    // 2. Use 'email' to match {{email}}
+    email: this.email.value, 
+    
+    // 3. Use 'message' to match {{message}}
+    message: this.message.value, 
+    
+    // 4. Add 'title' to match {{title}} in your subject
+    //    We can just use a static value or the user's name.
+    title: "New Message from " + this.name.value 
+})
+    .then(function(response) {
+      alert("✅ Message sent successfully!");
+    }, function(error) {
+      alert("❌ Failed to send message. Please try again later.");
+      console.error(error);
+    });
+
+    // Reset form after sending
+    this.reset();
+  });
+</script>
+
+
+    <footer class="footer">
+      <p>Copyright &copy; 2025 by Anirudh Gandhi | All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      // Initialize AOS (Animate on Scroll)
+      AOS.init({
+        once: true,
+        duration: 1000,
+      });
+
+      // Typed.js for typing animation
+      var typed = new Typed(".text", {
+        strings: ["Frontend Developer", "Python Developer", "Web Developer"],
+        typeSpeed: 100,
+        backSpeed: 60,
+        backDelay: 1000,
+        loop: true,
+      });
+
+      // Active navbar link on scroll
+      let sections = document.querySelectorAll("section");
+      let navLinks = document.querySelectorAll("header nav a");
+
+      window.addEventListener("scroll", () => {
+        let top = window.scrollY;
+        sections.forEach((sec) => {
+          let offset = sec.offsetTop - 150;
+          let height = sec.offsetHeight;
+          let id = sec.getAttribute("id");
+
+          if (top >= offset && top < offset + height) {
+            navLinks.forEach((links) => {
+              links.classList.remove("active");
+            });
+            let activeLink = document.querySelector(
+              'header nav a[href*="' + id + '"]'
+            );
+            if (activeLink) activeLink.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
